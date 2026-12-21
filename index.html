@@ -230,18 +230,23 @@ p{font-size:clamp(17px,4.4vmin,21px);font-weight:700;line-height:1.25}
 
 <!-- 10 arla -->
 <style>
-.s10{background:#000;color:#fff;justify-content:center}
+.s10{background:#000;color:#fff}
+.trks{display:flex;flex-direction:column;gap:18px;margin-top:24px}
+.trk{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:16px;align-items:center}
+.trk i{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:clamp(40px,12vmin,64px);color:#000;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.trk strong{display:block;font-weight:900;font-size:clamp(24px,6.8vmin,34px);letter-spacing:-.03em;line-height:1}
+.trk small{display:block;font-weight:800;font-size:14px;margin-top:6px;color:var(--g)}
+.trk .bk{color:#fff;opacity:.75;font-weight:700;margin-top:4px}
 .s10 .card{background:var(--y);color:#000;border-radius:20px;padding:20px;transform:rotate(-2deg);margin:18px 0}
 .s10 .card li{font-weight:800;font-size:clamp(19px,5vmin,24px);list-style:none;padding:6px 0;border-bottom:2px dashed rgba(0,0,0,.25)}
 .s10 .card li:first-child{font-weight:900;font-size:clamp(23px,6vmin,30px)}
 .s10 ul{padding:0}
 </style>
 <section class="s s10">
-<p class="a sm" style="--d:1">Davids meest gedraaide album</p>
-<div class="a" style="--d:2;margin:22px auto 20px;width:62vmin;max-width:300px;aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,var(--p),var(--v));display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5)"><span style="font-weight:900;font-size:clamp(34px,10vmin,52px);letter-spacing:-.04em;color:#fff">Eusexua</span></div>
-<h2 class="a" style="--d:3">FKA twigs</h2>
-<p class="a" style="--d:4;margin-top:12px">Volgens David zelf de lat waar al het andere tegen gemeten wordt.</p>
-<div class="a card" style="--d:5"><div class="q" style="font-size:clamp(19px,5.2vmin,24px)">"Vergeet niet fka een beetje te boosten deze week"</div><span class="who">David, 1 juni</span></div>
+<p class="a sm" style="--d:1">Jullie meest gedraaide nummers</p>
+<h2 class="a" style="--d:2;margin-top:6px">Op repeat in de app</h2>
+<div class="trks"><div class="a trk" style="--d:3"><i style="background:linear-gradient(135deg,var(--g),var(--b))">H</i><span><strong>Nice</strong><small>Hugo · 10× gestuurd</small><small class="bk">B-kant: "Hi" (7×)</small></span></div><div class="a trk" style="--d:4"><i style="background:linear-gradient(135deg,var(--y),var(--o))">D</i><span><strong>Eten jullie thuis?</strong><small>David · 9× gestuurd</small><small class="bk">Ja, David. Niet Hugo. Letterlijk deze zin, 9 keer.</small></span></div><div class="a trk" style="--d:5"><i style="background:linear-gradient(135deg,var(--p),var(--v))">P</i><span><strong>😂😂</strong><small>Prosper · 24× gestuurd</small><small class="bk">B-kant: "Ja zou top zijn" (4×)</small></span></div></div>
+<p class="a sm" style="--d:7;margin-top:auto">Geteld: het bericht dat iemand letterlijk het vaakst stuurde. Gelach niet meegeteld, behalve bij Prosper, want dat is zijn hele catalogus.</p>
 </section>
 
 <!-- 11 sectie huis -->
