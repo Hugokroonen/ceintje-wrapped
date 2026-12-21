@@ -81,13 +81,15 @@ p{font-size:clamp(17px,4.4vmin,21px);font-weight:700;line-height:1.25}
 <style>
 .s3{background:var(--v);color:#fff}
 .rk{display:flex;flex-direction:column;gap:18px;margin-top:28px}
-.rk div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+.rk>div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
 .rk em{font-style:normal;font-weight:900;font-size:clamp(40px,11vmin,58px);letter-spacing:-.04em;width:1.1em}
 .rk strong{font-weight:900;font-size:clamp(24px,6.6vmin,34px);letter-spacing:-.02em;line-height:1}
 .rk small{display:block;font-size:14px;font-weight:700;opacity:.75;margin-top:2px}
 .rk u{text-decoration:none;font-weight:800;font-size:15px}
 .bar{height:12px;border-radius:12px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden}
-.bar b{display:block;height:100%;width:0;border-radius:12px;background:var(--g);transition:width 1.2s cubic-bezier(.2,.9,.2,1) .4s}
+.bar b{display:block;height:100%;width:var(--w);border-radius:12px;background:var(--g)}
+.on .bar b{animation:grow 1.2s cubic-bezier(.2,.9,.2,1) .4s both}
+@keyframes grow{from{width:0}}
 .s3 .c1{width:60vmin;height:60vmin;max-width:300px;max-height:300px;background:var(--p);border-radius:50%;bottom:-18%;right:-22%}
 </style>
 <section class="s s3">
@@ -95,9 +97,9 @@ p{font-size:clamp(17px,4.4vmin,21px);font-weight:700;line-height:1.25}
 <p class="a sm" style="--d:1">Jullie top appers</p>
 <h2 class="a" style="--d:2">Wie had het meest te zeggen?</h2>
 <div class="rk">
-<div class="a" style="--d:3"><em>1</em><span><strong>Hugo</strong><div class="bar"><b data-w="100"></b></div></span><u>1.501</u></div>
-<div class="a" style="--d:4"><em>2</em><span><strong>David</strong><div class="bar"><b data-w="88"></b></div></span><u>1.325</u></div>
-<div class="a" style="--d:5"><em>3</em><span><strong>Prosper</strong><div class="bar"><b data-w="68"></b></div></span><u>1.021</u></div>
+<div class="a" style="--d:3"><em>1</em><span><strong>Hugo</strong><div class="bar"><b style="--w:100%"></b></div></span><u>1.501</u></div>
+<div class="a" style="--d:4"><em>2</em><span><strong>David</strong><div class="bar"><b style="--w:88%"></b></div></span><u>1.325</u></div>
+<div class="a" style="--d:5"><em>3</em><span><strong>Prosper</strong><div class="bar"><b style="--w:68%"></b></div></span><u>1.021</u></div>
 </div>
 <p class="a" style="--d:7;margin-top:auto">Prosper appt het minst, maar stuurde wel de meeste 😂. Daarover later meer.</p>
 </section>
@@ -161,7 +163,7 @@ p{font-size:clamp(17px,4.4vmin,21px);font-weight:700;line-height:1.25}
 <h2 class="a" style="--d:2">Op repeat in de keuken</h2>
 <div class="t5">
 <div class="a" style="--d:3"><em>1</em><span><strong>Boemboe boontjes</strong><small>"boemboe boontjes? 😂" — David</small></span><u>11×</u></div>
-<div class="a" style="--d:4"><em>2</em><span><strong>Kipkrok met wrap</strong><small>Ook bekend als "krok schnit"</small></span><u>7×</u></div>
+<div class="a" style="--d:4"><em>2</em><span><strong>Kipkrok</strong><small>Prospers specialiteit, ook bekend als "krok schnit"</small></span><u>7×</u></div>
 <div class="a" style="--d:5"><em>3</em><span><strong>Nasi</strong><small>"kk veel zin in nasi tbh hele goede" — David</small></span><u>6×</u></div>
 <div class="a" style="--d:6"><em>3</em><span><strong>Falafel wraps</strong><small>Meestal met het woord "premium" ervoor</small></span><u>6×</u></div>
 <div class="a" style="--d:7"><em>5</em><span><strong>Bloemkoolcurry</strong><small>Hugo is het hier niet mee eens. Zie volgende slide.</small></span><u>4×</u></div>
@@ -280,6 +282,29 @@ p{font-size:clamp(17px,4.4vmin,21px);font-weight:700;line-height:1.25}
 <p class="a sm" style="--d:8;margin-top:auto">Hugo appte na 01:00 precies nul keer.</p>
 </section>
 
+<!-- reactietijd -->
+<style>
+.srt{background:var(--y);color:#000}
+.srt .big{font-size:clamp(84px,26vmin,140px)}
+.srt .msg2{background:#000;color:#fff;border-radius:16px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:clamp(15px,4vmin,18px);line-height:1.3}
+.srt .msg2 b{color:var(--y)}
+.srt .rk{gap:12px;margin-top:20px}
+.srt .rk em{font-size:clamp(30px,8vmin,40px)}
+.srt .rk strong{font-size:clamp(20px,5.4vmin,26px)}
+.srt .bar{background:rgba(0,0,0,.15)}.srt .bar b{background:#000}
+</style>
+<section class="s srt">
+<p class="a sm" style="--d:1">Laatste reactie ever</p>
+<div class="a big" style="--d:2;margin-top:10px">5 dagen</div>
+<div class="a msg2" style="--d:3">11 oktober: Hugo stuurt een foto. Prosper reageert met 🆒.<br>16 oktober: <b>David: "Heel cool zeg"</b></div>
+<p class="a sm" style="--d:5;margin-top:20px">Wie laat jullie het langst wachten? Gemiddelde reactietijd:</p>
+<div class="rk">
+<div class="a" style="--d:6"><em>1</em><span><strong>David</strong><div class="bar"><b style="--w:100%"></b></div></span><u>51 min</u></div>
+<div class="a" style="--d:7"><em>2</em><span><strong>Prosper</strong><div class="bar"><b style="--w:84%"></b></div></span><u>43 min</u></div>
+<div class="a" style="--d:8"><em>3</em><span><strong>Hugo</strong><div class="bar"><b style="--w:73%"></b></div></span><u>37 min</u></div>
+</div>
+<p class="a sm" style="--d:9;margin-top:auto">Geteld: tijd tot iemand anders reageert, alleen reacties binnen 12 uur.</p>
+</section>
 <!-- 15 sectie quotes -->
 <style>
 .s15{background:var(--p);color:#000;justify-content:center}
@@ -462,9 +487,9 @@ p{font-size:clamp(17px,4.4vmin,21px);font-weight:700;line-height:1.25}
 .pf figcaption{color:#000;font-weight:800;font-size:clamp(12px,3.4vmin,15px);line-height:1.2;padding:8px 2px 10px}
 .one{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .one .pf{max-width:90%}.one img{max-height:58dvh;width:auto;max-width:100%}
-.pp{flex:1;position:relative;min-height:0}
-.pp>div{position:absolute;width:64%}.pp>div:first-child{left:0;top:0}.pp>div:last-child{right:0;bottom:0;z-index:1}
-.pp img{aspect-ratio:3/4;max-height:34dvh}
+.duo{flex:1;position:relative;min-height:0}
+.duo>div{position:absolute;width:64%}.duo>div:first-child{left:0;top:0}.duo>div:last-child{right:0;bottom:0;z-index:1}
+.duo img{aspect-ratio:3/4;max-height:34dvh}
 .ll{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .ll>div:last-child{align-self:flex-end}.ll>div{width:92%}.ll img{max-height:27dvh}
 .g{flex:1;min-height:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
@@ -479,22 +504,22 @@ p{font-size:clamp(17px,4.4vmin,21px);font-weight:700;line-height:1.25}
 </style>
 <section class="s chap"><i class="sh c1"></i><i class="sh c2"></i><p class="a sm" style="--d:1;position:relative">Hoofdstuk 5</p><h1 class="a" style="--d:2">Het jaar in beeld</h1><p class="a" style="--d:3;margin-top:14px;position:relative">44 foto's. Tik maar door.</p></section>
 <section class="s ps" style="background:var(--g);color:#000"><p class="a sm" style="--d:1">Waar het allemaal begon</p><h2 class="a" style="--d:2;margin:6px 0 14px">Verhuisdag</h2><div class="a one" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/verhuis.jpg" alt="Heb ook lucht nodig — Prosper, die ochtend"><figcaption><time>16 november 2025</time>"Heb ook lucht nodig" — Prosper, die ochtend</figcaption></figure></div></section>
-<section class="s ps" style="background:var(--p);color:#000"><p class="a sm" style="--d:1">Van januari tot december</p><h2 class="a" style="--d:2;margin:6px 0 14px">Het huis wordt een thuis</h2><div class="pp"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-3deg)"><img src="photos/plant.jpg" alt="3,5 meter rustig — David"><figcaption><time>Eind januari</time>"3,5 meter rustig" — David</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(3deg)"><img src="photos/pipistrello.jpg" alt="Pipistrello is nu echt niet normaal"><figcaption><time>14 december</time>"Pipistrello is nu echt niet normaal"</figcaption></figure></div></div></section>
+<section class="s ps" style="background:var(--p);color:#000"><p class="a sm" style="--d:1">Van januari tot december</p><h2 class="a" style="--d:2;margin:6px 0 14px">Het huis wordt een thuis</h2><div class="duo"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-3deg)"><img src="photos/plant.jpg" alt="3,5 meter rustig — David"><figcaption><time>Eind januari</time>"3,5 meter rustig" — David</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(3deg)"><img src="photos/pipistrello.jpg" alt="Pipistrello is nu echt niet normaal"><figcaption><time>14 december</time>"Pipistrello is nu echt niet normaal"</figcaption></figure></div></div></section>
 <section class="s ps" style="background:var(--y);color:#000"><p class="a sm" style="--d:1">April</p><h2 class="a" style="--d:2;margin:6px 0 14px">Operatie schilderij</h2><div class="a one" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/schilderij.jpg" alt="Schilderij paste niet"><figcaption><time>18 april</time>"Schilderij paste niet" — David</figcaption></figure></div></section>
 <section class="s ps" style="background:var(--b);color:#fff"><p class="a sm" style="--d:1">Thuis</p><h2 class="a" style="--d:2;margin:6px 0 14px">Op de bank</h2><div class="g "><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/sneeuw.jpg" alt="Sneeuw buiten, lampjes binnen"><figcaption>Sneeuw buiten, lampjes binnen</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(2.5deg)"><img src="photos/bank.jpg" alt="Gewone avond"><figcaption>Gewone avond</figcaption></figure></div><div class="a" style="--d:5"><figure class="pf " style="transform:rotate(-1.5deg)"><img src="photos/thuiswerk.jpg" alt="Thuiswerkdag"><figcaption>Thuiswerkdag</figcaption></figure></div><div class="a" style="--d:6"><figure class="pf " style="transform:rotate(2deg)"><img src="photos/kamer.jpg" alt="Voeten op tafel"><figcaption>Voeten op tafel</figcaption></figure></div></div></section>
-<section class="s ps" style="background:var(--o);color:#000"><p class="a sm" style="--d:1">In de keuken</p><h2 class="a" style="--d:2;margin:6px 0 14px">Wat de pot schaft</h2><div class="pp"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-3deg)"><img src="photos/chef.jpg" alt="Schort aan, Wakuli op de plank"><figcaption>Schort aan, Wakuli op de plank</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(3deg)"><img src="photos/tafel.jpg" alt="Placemats gebruiken, jongens"><figcaption>Placemats gebruiken, jongens</figcaption></figure></div></div></section>
+<section class="s ps" style="background:var(--o);color:#000"><p class="a sm" style="--d:1">In de keuken</p><h2 class="a" style="--d:2;margin:6px 0 14px">Wat de pot schaft</h2><div class="duo"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-3deg)"><img src="photos/chef.jpg" alt="Schort aan, Wakuli op de plank"><figcaption>Schort aan, Wakuli op de plank</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(3deg)"><img src="photos/tafel.jpg" alt="Placemats gebruiken, jongens"><figcaption>Placemats gebruiken, jongens</figcaption></figure></div></div></section>
 <section class="s ps" style="background:var(--l);color:#000"><p class="a sm" style="--d:1">Etentjes</p><h2 class="a" style="--d:2;margin:6px 0 14px">Altijd honger</h2><div class="g t3"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/kaarslicht.jpg" alt="Etentje bij kaarslicht"><figcaption>Etentje bij kaarslicht</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(2.5deg)"><img src="photos/burgers.jpg" alt="Lunch op het gras"><figcaption>Lunch op het gras</figcaption></figure></div><div class="a" style="--d:5"><figure class="pf " style="transform:rotate(-1.5deg)"><img src="photos/broodjes.jpg" alt="Broodje op een bankje"><figcaption>Broodje op een bankje</figcaption></figure></div></div></section>
 <section class="s ps" style="background:var(--o);color:#000"><p class="a sm" style="--d:1">Koningsdag</p><h2 class="a" style="--d:2;margin:6px 0 14px">Dakterras, draaitafel, oranje</h2><div class="ll"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-3deg)"><img src="photos/dakterras.jpg" alt="Ben echt total total total loss — Hugo, de dag erna"><figcaption><time>27 april, Koningsdag</time>"Ben echt total total total loss" — Hugo, de dag erna</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(3deg)"><img src="photos/djvlag.jpg" alt="Met de vlag erachter"><figcaption><time>27 april</time>Met de vlag erachter</figcaption></figure></div></div></section>
 <section class="s ps" style="background:#000;color:#fff"><p class="a sm" style="--d:1">Oranje boven</p><h2 class="a" style="--d:2;margin:6px 0 14px">Hup Holland</h2><div class="g t3"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/oranjestraat.jpg" alt="En dan de straat op"><figcaption>En dan de straat op</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(2.5deg)"><img src="photos/oranjetafel.jpg" alt="Oranje thuis"><figcaption>Oranje thuis</figcaption></figure></div><div class="a" style="--d:5"><figure class="pf " style="transform:rotate(-1.5deg)"><img src="photos/oranjetong.jpg" alt="Tong eruit, shirt aan"><figcaption>Tong eruit, shirt aan</figcaption></figure></div></div></section>
 <section class="s ps" style="background:var(--g);color:#000"><p class="a sm" style="--d:1">Zomer</p><h2 class="a" style="--d:2;margin:6px 0 14px">Zomer in de stad</h2><div class="g "><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/boot.jpg" alt="Bootje op de Amstel"><figcaption>Bootje op de Amstel</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(2.5deg)"><img src="photos/fietsen.jpg" alt="Met z&#x27;n vieren op de fiets"><figcaption>Met z'n vieren op de fiets</figcaption></figure></div><div class="a" style="--d:5"><figure class="pf " style="transform:rotate(-1.5deg)"><img src="photos/balkon.jpg" alt="Schilderen op het balkon"><figcaption>Schilderen op het balkon</figcaption></figure></div><div class="a" style="--d:6"><figure class="pf " style="transform:rotate(2deg)"><img src="photos/biertuin.jpg" alt="Biertuin, serieus gesprek"><figcaption>Biertuin, serieus gesprek</figcaption></figure></div></div></section>
-<section class="s ps" style="background:var(--y);color:#000"><p class="a sm" style="--d:1">Terrasjes</p><h2 class="a" style="--d:2;margin:6px 0 14px">Zodra de zon schijnt</h2><div class="g t3"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/terras.jpg" alt="Eerste terrasdag"><figcaption>Eerste terrasdag</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(2.5deg)"><img src="photos/franshals.jpg" alt="Frans Halsstraat in de zon"><figcaption>Frans Halsstraat in de zon</figcaption></figure></div><div class="a" style="--d:5"><figure class="pf " style="transform:rotate(-1.5deg)"><img src="photos/rdamterras.jpg" alt="Koffie in de zon"><figcaption>Koffie in de zon</figcaption></figure></div></div></section>
-<section class="s ps" style="background:var(--p);color:#000"><p class="a sm" style="--d:1">Tripjes</p><h2 class="a" style="--d:2;margin:6px 0 14px">Even de stad uit</h2><div class="pp"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-3deg)"><img src="photos/rdamkunst.jpg" alt="Kunstrondje in Rotterdam-Zuid"><figcaption>Kunstrondje in Rotterdam-Zuid</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(3deg)"><img src="photos/bankje.jpg" alt="Zomer, op film"><figcaption>Zomer, op film</figcaption></figure></div></div></section>
+<section class="s ps" style="background:var(--y);color:#000"><p class="a sm" style="--d:1">Terrasjes</p><h2 class="a" style="--d:2;margin:6px 0 14px">Zodra de zon schijnt</h2><div class="g t3"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/terras.jpg" alt="Eerste terrasdag"><figcaption>Eerste terrasdag</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(2.5deg)"><img src="photos/franshals.jpg" alt="Frans Halsstraat. La Dilettante was niet veilig."><figcaption>Frans Halsstraat. La Dilettante was niet veilig.</figcaption></figure></div><div class="a" style="--d:5"><figure class="pf " style="transform:rotate(-1.5deg)"><img src="photos/rdamterras.jpg" alt="Koffie in de zon"><figcaption>Koffie in de zon</figcaption></figure></div></div></section>
+<section class="s ps" style="background:var(--p);color:#000"><p class="a sm" style="--d:1">Tripjes</p><h2 class="a" style="--d:2;margin:6px 0 14px">Even de stad uit</h2><div class="duo"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-3deg)"><img src="photos/rdamkunst.jpg" alt="Kunstrondje in Rotterdam-Zuid"><figcaption>Kunstrondje in Rotterdam-Zuid</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(3deg)"><img src="photos/bankje.jpg" alt="Zomer, op film"><figcaption>Zomer, op film</figcaption></figure></div></div></section>
 <section class="s ps" style="background:var(--v);color:#fff"><p class="a sm" style="--d:1">Festivalzomer</p><h2 class="a" style="--d:2;margin:6px 0 14px">Down the Rabbit Hole</h2><div class="g t3"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/kamp.jpg" alt="Alle sterren staan goed — David, vooraf"><figcaption><time>5 juli</time>"Alle sterren staan goed" — David, vooraf</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(2.5deg)"><img src="photos/stoelen.jpg" alt="Kampeerstoelen: check"><figcaption>Kampeerstoelen: check</figcaption></figure></div><div class="a" style="--d:5"><figure class="pf " style="transform:rotate(-1.5deg)"><img src="photos/loyle.jpg" alt="Loyle Carner, bijna vooraan"><figcaption>Loyle Carner, bijna vooraan</figcaption></figure></div></div></section>
 <section class="s ps" style="background:var(--l);color:#000"><p class="a sm" style="--d:1">Award</p><h2 class="a" style="--d:2;margin:6px 0 14px">Prijsuitreiking</h2><div class="a one" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/prijs.jpg" alt="Waarvoor precies? Niemand weet het nog."><figcaption><time>Juli</time>Waarvoor precies? Niemand weet het nog.</figcaption></figure></div></section>
 <section class="s ps" style="background:var(--b);color:#fff"><p class="a sm" style="--d:1">Muziek</p><h2 class="a" style="--d:2;margin:6px 0 14px">Achter de draaitafel</h2><div class="g "><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/djfeest.jpg" alt="Aan de knoppen"><figcaption><time>30 mei</time>Aan de knoppen</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(2.5deg)"><img src="photos/fotohokje.jpg" alt="10 jaar Bret"><figcaption>10 jaar Bret</figcaption></figure></div><div class="a" style="--d:5"><figure class="pf " style="transform:rotate(-1.5deg)"><img src="photos/podcast.jpg" alt="We hebben t gouden format gevonden: podcast — David"><figcaption><time>4 september</time>"We hebben t gouden format gevonden: podcast" — David</figcaption></figure></div><div class="a" style="--d:6"><figure class="pf " style="transform:rotate(2deg)"><img src="photos/barraam.jpg" alt="Biertje bij het raam"><figcaption>Biertje bij het raam</figcaption></figure></div></div></section>
 <section class="s ps" style="background:#000;color:#fff"><p class="a sm" style="--d:1">Uit</p><h2 class="a" style="--d:2;margin:6px 0 14px">Avonden in de stad</h2><div class="g "><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/pride.jpg" alt="Hebben niet echt gepartyd — David, de dag erna"><figcaption><time>Augustus</time>"Hebben niet echt gepartyd" — David, de dag erna</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(2.5deg)"><img src="photos/cafe.jpg" alt="Bruin café"><figcaption>Bruin café</figcaption></figure></div><div class="a" style="--d:5"><figure class="pf " style="transform:rotate(-1.5deg)"><img src="photos/gokkast.jpg" alt="Simply wild"><figcaption>Simply wild</figcaption></figure></div><div class="a" style="--d:6"><figure class="pf " style="transform:rotate(2deg)"><img src="photos/hangen.jpg" alt="Ff hangen"><figcaption>Ff hangen</figcaption></figure></div></div></section>
-<section class="s ps" style="background:var(--o);color:#000"><p class="a sm" style="--d:1">Losse momenten</p><h2 class="a" style="--d:2;margin:6px 0 14px">Zomaar een dinsdag</h2><div class="pp"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-3deg)"><img src="photos/koffer.jpg" alt="Terug met de koffer"><figcaption>Terug met de koffer</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(3deg)"><img src="photos/picknick.jpg" alt="Picknick, met wijnglazen natuurlijk"><figcaption><time>21 juni</time>Picknick, met wijnglazen natuurlijk</figcaption></figure></div></div></section>
-<section class="s ps" style="background:var(--v);color:#fff"><p class="a sm" style="--d:1">Gouden uur</p><h2 class="a" style="--d:2;margin:6px 0 14px">Strandbank</h2><div class="a one" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/strand.jpg" alt="Een 10 uit 10. Geen discussie."><figcaption>Een 10 uit 10. Geen discussie.</figcaption></figure></div></section>
+<section class="s ps" style="background:var(--o);color:#000"><p class="a sm" style="--d:1">Losse momenten</p><h2 class="a" style="--d:2;margin:6px 0 14px">Zomaar een dinsdag</h2><div class="duo"><div class="a" style="--d:3"><figure class="pf " style="transform:rotate(-3deg)"><img src="photos/koffer.jpg" alt="Terug met de koffer"><figcaption>Terug met de koffer</figcaption></figure></div><div class="a" style="--d:4"><figure class="pf " style="transform:rotate(3deg)"><img src="photos/picknick.jpg" alt="Picknick, met wijnglazen natuurlijk"><figcaption><time>21 juni</time>Picknick, met wijnglazen natuurlijk</figcaption></figure></div></div></section>
+<section class="s ps" style="background:var(--v);color:#fff"><p class="a sm" style="--d:1">Gouden uur</p><h2 class="a" style="--d:2;margin:6px 0 14px">Woodstock</h2><div class="a one" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/strand.jpg" alt=""Blijft wel echt magisch man" — Hugo"><figcaption>"Blijft wel echt magisch man" — Hugo</figcaption></figure></div></section>
 <section class="s ps" style="background:#000;color:#fff"><p class="a sm" style="--d:1">Flitser aan</p><h2 class="a" style="--d:2;margin:6px 0 14px">Rode ogen, goede avond</h2><div class="a one" style="--d:3"><figure class="pf " style="transform:rotate(-2deg)"><img src="photos/groep.jpg" alt="En zo eindigt het jaar."><figcaption>En zo eindigt het jaar.</figcaption></figure></div></section>
 
 <!-- 24 samenvatting -->
@@ -540,8 +565,8 @@ p{font-size:clamp(17px,4.4vmin,21px);font-weight:700;line-height:1.25}
 .s26{background:#000;color:#fff;justify-content:center;align-items:center;text-align:center}
 .s26 .spot{width:130vmin;height:130vmin;max-width:700px;max-height:700px;border-radius:50%;background:radial-gradient(circle,rgba(30,215,96,.28),transparent 62%);top:50%;left:50%;margin:-65vmin 0 0 -65vmin}
 @media(min-aspect-ratio:3/4){.s26 .spot{margin:-350px 0 0 -350px}}
-.s26 .emo{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:24px 0 6px;line-height:1}
-.s26 .sad{display:inline-block;font-size:clamp(54px,15vmin,80px)}
+.s26 .emo{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px 0 6px;line-height:1}
+.s26 .sad{display:inline-block;font-size:clamp(30px,8vmin,44px)}
 .s26 .es{font-size:clamp(30px,8vmin,44px)}
 .on .sad{animation:wob 2.4s ease-in-out 2s infinite}
 @keyframes wob{50%{transform:rotate(-8deg) translateY(4px)}}
@@ -571,7 +596,7 @@ const B=[...bars.children];let i=0;
 const fmt=n=>n.toLocaleString('nl-NL');
 function count(el){const t=+el.dataset.n,st=performance.now(),d=1400;const f=now=>{const p=Math.min(1,(now-st)/d),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(t*e));if(p<1)requestAnimationFrame(f)};el.textContent='0';setTimeout(()=>requestAnimationFrame(f),300)}
 function show(n){i=Math.max(0,Math.min(S.length-1,n));S[i].classList.remove('rev');S.forEach((s,k)=>s.classList.toggle('on',k===i));B.forEach((b,k)=>{b.className=k<i?'d':k===i?'c':''});
-const s=S[i];s.querySelectorAll('[data-n]').forEach(count);s.querySelectorAll('[data-w]').forEach(b=>{b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=b.dataset.w+'%'))});
+const s=S[i];s.querySelectorAll('[data-n]').forEach(count);
 const dark=getComputedStyle(s).color==='rgb(0, 0, 0)';document.getElementById('brand').style.mixBlendMode=dark?'normal':'normal';document.getElementById('brand').style.color=dark?'#000':'#fff';document.getElementById('brand').querySelector('span').style.background=dark?'#000':'#fff';bars.style.filter=dark?'invert(1)':'none';
 try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
 let x0=null,y0=0;
